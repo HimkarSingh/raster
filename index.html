@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Raster — Live Vision System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav>
+      <div class="logo">[ <span>RASTER</span> ]</div>
+      <div class="nav-links">
+        <a href="#system">System</a>
+        <a href="#signal">Signal</a>
+        <a href="#access">Access</a>
+      </div>
+      <div class="nav-cta">
+        <button class="btn btn-ghost" id="navEnable">Enable camera</button>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-inner">
+        <span class="eyebrow">Live vision system — client-side only</span>
+        <h1>See yourself<br /><em>in raster.</em></h1>
+        <p class="lede">
+          Raster turns any webcam into a live grid display — every frame
+          sampled, quantized, and redrawn as light across five capture channels,
+          from phosphor amber to full color and motion glitch. Nothing is
+          uploaded. Nothing is stored.
+        </p>
+        <div class="cta-row">
+          <button class="btn btn-primary" id="enableCam">
+            Enable camera <span>→</span>
+          </button>
+          <button class="btn btn-ghost" id="testPatternBtn">
+            View test pattern
+          </button>
+        </div>
+      </div>
+
+      <section class="panorama-section" id="panorama">
+        <div class="panorama-head">
+          <span class="eyebrow">Sig.archive — reel wall</span>
+          <h2>Every reel, walking past the lens.</h2>
+          <p>Drag the wall left or right.</p>
+        </div>
+        <div class="panorama-stage" id="panoramaStage">
+          <div class="panorama-track" id="panoramaTrack">
+            <div
+              class="panorama-panel"
+              data-src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
+            >
+              <video muted loop playsinline preload="none"></video>
+              <div class="panel-fallback">01</div>
+              <span class="panel-tag">REEL.01</span>
+            </div>
+            <div
+              class="panorama-panel"
+              data-src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"
+            >
+              <video muted loop playsinline preload="none"></video>
+              <div class="panel-fallback">02</div>
+              <span class="panel-tag">REEL.02</span>
+            </div>
+            <div
+              class="panorama-panel"
+              data-src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4"
+            >
+              <video muted loop playsinline preload="none"></video>
+              <div class="panel-fallback">03</div>
+              <span class="panel-tag">REEL.03</span>
+            </div>
+            <div
+              class="panorama-panel"
+              data-src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4"
+            >
+              <video muted loop playsinline preload="none"></video>
+              <div class="panel-fallback">04</div>
+              <span class="panel-tag">REEL.04</span>
+            </div>
+            <div
+              class="panorama-panel"
+              data-src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4"
+            >
+              <video muted loop playsinline preload="none"></video>
+              <div class="panel-fallback">05</div>
+              <span class="panel-tag">REEL.05</span>
+            </div>
+            <div
+              class="panorama-panel"
+              data-src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4"
+            >
+              <video muted loop playsinline preload="none"></video>
+              <div class="panel-fallback">06</div>
+              <span class="panel-tag">REEL.06</span>
+            </div>
+            <div
+              class="panorama-panel"
+              data-src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/VolkswagenGTIReview.mp4"
+            >
+              <video muted loop playsinline preload="none"></video>
+              <div class="panel-fallback">07</div>
+              <span class="panel-tag">REEL.07</span>
+            </div>
+            <div
+              class="panorama-panel"
+              data-src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4"
+            >
+              <video muted loop playsinline preload="none"></video>
+              <div class="panel-fallback">08</div>
+              <span class="panel-tag">REEL.08</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="hud-row">
+        <span class="hud-item"><i class="dot" id="liveDot"></i>LIVE</span>
+        <span class="hud-sep">/</span>
+        <span class="hud-item">CH <b id="modeReadout">PHOSPHOR</b></span>
+        <span class="hud-sep">/</span>
+        <span class="hud-item">GRID <b id="gridReadout">—</b></span>
+        <span class="hud-sep">/</span>
+        <span class="hud-item">FPS <b id="fpsReadout">—</b></span>
+        <span class="hud-sep">/</span>
+        <span class="hud-item"><b id="clockReadout">00:00:00</b></span>
+      </div>
+
+      <div class="monitor-wrap">
+        <div class="monitor">
+          <div class="monitor-topbar">
+            <span>CAM_01 // RASTER-OUT</span>
+            <span class="rec"><i class="rec-dot"></i>REC</span>
+          </div>
+          <div class="channel-row" id="channelRow">
+            <button class="channel-btn active" data-mode="phosphor">
+              <i class="ch-dot ch-phosphor"></i>CH.1 PHOSPHOR
+            </button>
+            <button class="channel-btn" data-mode="color">
+              <i class="ch-dot ch-color"></i>CH.2 COLOR
+            </button>
+            <button class="channel-btn" data-mode="neon">
+              <i class="ch-dot ch-neon"></i>CH.3 NEON
+            </button>
+            <button class="channel-btn" data-mode="trail">
+              <i class="ch-dot ch-trail"></i>CH.4 TRAIL
+            </button>
+            <button class="channel-btn" data-mode="glitch">
+              <i class="ch-dot ch-glitch"></i>CH.5 GLITCH
+            </button>
+          </div>
+          <div class="grid-control">
+            <span class="gc-label">GRID</span>
+            <input
+              type="range"
+              id="gridSlider"
+              min="5"
+              max="24"
+              value="11"
+              step="1"
+              aria-label="Grid density"
+            />
+            <span class="gc-value" id="gridDensityReadout">MEDIUM · 11px</span>
+          </div>
+          <div class="screen" id="screenEl">
+            <canvas id="pixelCanvas"></canvas>
+            <div class="scanlines"></div>
+            <div class="vignette"></div>
+            <div class="corner-brackets">
+              <span class="cb-tl"></span><span class="cb-tr"></span
+              ><span class="cb-bl"></span><span class="cb-br"></span>
+            </div>
+            <div class="perm-overlay" id="permOverlay">
+              <p class="perm-title">NO SIGNAL</p>
+              <p class="perm-sub" id="permSub">
+                Camera access not enabled — showing test pattern.
+              </p>
+              <button class="btn btn-primary btn-sm" id="retryCam">
+                Enable camera
+              </button>
+            </div>
+          </div>
+          <div class="monitor-bottombar">
+            <span id="resReadout">RES —</span>
+            <span id="cellReadout">CELL —px</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="signal-section" id="signal">
+      <div class="section-head reveal">
+        <span class="eyebrow">Sig.compare</span>
+        <h2>Same frame. Two ways to see it.</h2>
+      </div>
+      <div class="comparator reveal" id="comparator">
+        <div class="layer analog">
+          WHAT THE LENS SEES:<br />LIGHT, CONTINUOUS AND UNBROKEN.
+        </div>
+        <div class="layer digital" id="digitalLayer">
+          WHAT RASTER SHOWS:<br />LIGHT, COUNTED AND PLACED.
+        </div>
+        <div class="divider" id="divider">
+          <span class="handle">&#8596;</span>
+        </div>
+        <span class="tag tag-left">DIGITAL</span>
+        <span class="tag tag-right">ANALOG</span>
+      </div>
+    </section>
+
+    <section class="specs" id="system">
+      <div class="spec-card reveal">
+        <span class="spec-num">01</span>
+        <h3>Client-side only</h3>
+        <p>
+          Every frame is sampled and quantized inside your browser using canvas.
+          No frame ever leaves your device, no upload, no server, no storage.
+        </p>
+      </div>
+      <div class="spec-card reveal">
+        <span class="spec-num">02</span>
+        <h3>Five capture channels</h3>
+        <p>
+          Switch between phosphor, true color, neon, motion trail, and chromatic
+          glitch rendering — each one reacting differently to movement in the
+          frame.
+        </p>
+      </div>
+      <div class="spec-card reveal">
+        <span class="spec-num">03</span>
+        <h3>Any camera</h3>
+        <p>
+          Works with any getUserMedia-compatible input — built-in webcams,
+          external capture devices, or virtual cameras.
+        </p>
+      </div>
+    </section>
+
+    <footer id="access">
+      <div class="logo">[ <span>RASTER</span> ]</div>
+      <div>Built for the way machines see.</div>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
